@@ -1,5 +1,5 @@
-const CACHE='yumi-v2';
-const SHELL=['./','./index.html','./styles.css','./manifest.webmanifest','./src/yumi-img.js','./icons/icon-192.png','./icons/icon-512.png','./src/core.js','./src/game.js'];
+const CACHE='yumi-v4';
+const SHELL=['./','./index.html','./manifest.webmanifest','./assets/yumi.webp','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
