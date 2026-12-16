@@ -1,0 +1,15 @@
+import assert from 'node:assert';
+import {createBoard,findMatches,hasMoves,collapse,scoreFor,LEVELS,FOODS} from '../../Web/src/core.js';
+let seed=42;const rng=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
+const b=createBoard(8,8,6,rng);
+assert.equal(b.length,8);assert.equal(findMatches(b,8,8).length,0,'sem match inicial');
+assert.ok(hasMoves(b,8,8),'tem jogada');
+const m=[[0,0,0,1],[1,2,3,4],[2,3,4,1],[3,4,1,2]];
+assert.equal(findMatches(m,4,4).length,3);
+const cross=[[1,0,2],[0,0,0],[2,0,1]];
+assert.equal(findMatches(cross,3,3).length,5);
+let g=[[null,1],[2,null],[null,3]];collapse(g,3,2,4,rng);
+assert.ok(g.flat().every(v=>v!==null&&v>=0&&v<4));
+assert.ok(scoreFor(4,2)>scoreFor(3,1));
+assert.equal(LEVELS.length,12);assert.ok(FOODS.length>=7);
+console.log('core.test OK');

@@ -1,31 +1,12 @@
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#0d494d">
-    <meta name="description" content="Combine sabores do Pará nesta aventura Match-3 com Yumi.">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="manifest" href="./manifest.webmanifest">
-    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="./icons/icon-192.png">
-    <link rel="stylesheet" href="./styles.css">
-    <title>YumiCrushSaga — Uma aventura pelo Pará</title>
-  </head>
-  <body>
-    <div class="app-shell">
-      <header class="topbar">
-        <a class="wordmark" href="./" aria-label="YumiCrushSaga, início">
-          <span class="wordmark-y">Y</span>
-          <span><strong>Yumi</strong><b>CrushSaga</b></span>
-        </a>
-        <button class="icon-button" type="button" data-action="settings" aria-label="Abrir configurações" title="Configurações">⚙</button>
-      </header>
-      <main id="app" tabindex="-1"></main>
-      <footer class="site-footer">Uma aventura paraense em cada jogada <span aria-hidden="true">✦</span></footer>
-    </div>
-    <script type="module" src="./src/app.js"></script>
-  </body>
-</html>
+<!doctype html><html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#07332f"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="YumiCrushSaga — match-3 de comidas do Pará pelo mapa do estado, com a Yumi Mori.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" href="./icons/icon.svg"><link rel="stylesheet" href="./styles.css">
+<title>YumiCrushSaga — Sabores do Pará</title></head>
+<body><div id="app"></div>
+<script type="module" src="./src/game.js"></script>
+<script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
+</body></html>
